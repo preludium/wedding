@@ -4,6 +4,9 @@
   /* Core palette (exact hex from the original design) */
   --color-cream: #faf6f0; /* page background */
   --color-creamalt: #f1ebe1; /* alt section background */
+  --color-paper-blue: #e5ebed;
+  --color-paper-dusk: #d8e2e8;
+  --color-gold-ink: #795d2d;
   --color-ink: #2c3e50; /* primary text / dark bg */
   --color-gold: #c9a86a; /* accent / eyebrows / dividers */
   --color-sage: #9caf88; /* secondary accent / icons */
@@ -61,6 +64,20 @@
   100% {
     transform: translateY(114vh) translateX(70px) rotate(390deg);
     opacity: 0;
+  }
+}
+
+.plant-sway {
+  transform-origin: 0 0;
+  animation: plant-sway 9s ease-in-out infinite;
+}
+@keyframes plant-sway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
   }
 }
 @keyframes sway {

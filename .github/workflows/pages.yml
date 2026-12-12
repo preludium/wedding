@@ -51,6 +51,7 @@ jobs:
           VITE_IMG_COUPLE: https://${{ vars.CF_DOMAIN }}/couple.jpg
           VITE_IMG_VENUE_1: https://${{ vars.CF_DOMAIN }}/venue-1.jpg
           VITE_IMG_VENUE_2: https://${{ vars.CF_DOMAIN }}/venue-2.jpg
+          VITE_IMG_CLOSING: https://${{ vars.CF_DOMAIN }}/closing.jpg
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

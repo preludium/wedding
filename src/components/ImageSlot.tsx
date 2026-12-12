@@ -4,6 +4,7 @@ import { useImages } from '../context/ImagesContext'
 type ImageSlotProps = {
   id: string
   placeholder?: string
+  alt?: string
   radius?: number
   mask?: string
   className?: string
@@ -30,6 +31,7 @@ function envImageUrl(id: string): string | undefined {
 export default function ImageSlot({
   id,
   placeholder = 'Przeciągnij zdjęcie',
+  alt = '',
   radius = 12,
   mask,
   className = '',
@@ -42,15 +44,22 @@ export default function ImageSlot({
   const inputRef = useRef<HTMLInputElement>(null)
   const [over, setOver] = useState(false)
   const depth = useRef(0)
+  const clipStyle: CSSProperties = mask ? { clipPath: mask } : { borderRadius: radius }
+  const slotStyle: CSSProperties = {
+    position: 'relative',
+    display: 'block',
+    width: '100%',
+    height: '100%',
+    ...style,
+  }
 
   const ingest = (file: File | null | undefined) => {
+    if (!editable) return
     if (!file || !/^image\//.test(file.type)) return
     const reader = new FileReader()
     reader.onload = () => setImage(id, reader.result as string)
     reader.readAsDataURL(file)
   }
-
-  const clipStyle: CSSProperties = mask ? { clipPath: mask } : { borderRadius: radius }
 
   const onDrop = (e: DragEvent<HTMLDivElement>) => {
     if (!editable) return
@@ -65,7 +74,7 @@ export default function ImageSlot({
     // biome-ignore lint/a11y/noStaticElementInteractions: drop target only; the actual control is the nested <button>/<input type="file">
     <div
       className={className}
-      style={{ position: 'relative', display: 'block', width: '100%', height: '100%', ...style }}
+      style={slotStyle}
       onDragEnter={(e) => {
         if (!editable) return
         e.preventDefault()
@@ -82,7 +91,6 @@ export default function ImageSlot({
       }}
       onDrop={onDrop}
     >
-      {/* Clipped frame */}
       <div
         style={{
           position: 'absolute',
@@ -95,8 +103,8 @@ export default function ImageSlot({
         {url ? (
           <img
             src={url}
-            alt=""
-            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            alt={alt}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', ...clipStyle }}
           />
         ) : (
           <button
@@ -145,7 +153,6 @@ export default function ImageSlot({
         )}
       </div>
 
-      {/* Dashed hint ring (hidden once filled) */}
       {!url && (
         <div
           style={{
@@ -160,7 +167,6 @@ export default function ImageSlot({
         />
       )}
 
-      {/* Hover controls when filled (dev-only; env-supplied photos aren't editable here) */}
       {url && editable && (
         <div
           style={{
@@ -172,10 +178,14 @@ export default function ImageSlot({
             zIndex: 4,
           }}
         >
-          <button type="button" onClick={() => inputRef.current?.click()} style={ctlBtn}>
+          <button
+            type="button"
+            onClick={() => inputRef.current?.click()}
+            style={controlButtonStyle}
+          >
             Zmień
           </button>
-          <button type="button" onClick={() => clearImage(id)} style={ctlBtn}>
+          <button type="button" onClick={() => clearImage(id)} style={controlButtonStyle}>
             Usuń
           </button>
         </div>
@@ -196,7 +206,7 @@ export default function ImageSlot({
   )
 }
 
-const ctlBtn: CSSProperties = {
+const controlButtonStyle: CSSProperties = {
   appearance: 'none',
   border: 0,
   borderRadius: 6,

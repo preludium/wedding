@@ -17,6 +17,9 @@ export default function FloatingNav() {
         const s = document.querySelector(l.href)
         if (s && s.getBoundingClientRect().top <= 150) idx = i
       })
+      if (y > 0 && y + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        idx = NAV_LINKS.length - 1
+      }
       setActive(idx)
     }
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -47,6 +50,7 @@ export default function FloatingNav() {
             key={l.href}
             href={l.href}
             title={l.title}
+            aria-current={on ? 'location' : undefined}
             className="block leading-[0] p-[3px] no-underline"
           >
             <span

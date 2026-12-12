@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Agenda from './components/Agenda'
+import Closing from './components/Closing'
 import FloatingNav from './components/FloatingNav'
-import Footer from './components/Footer'
 // import Gallery from './components/Gallery'
 import Hero from './components/Hero'
 import IconSprite from './components/IconSprite'
@@ -27,7 +27,7 @@ export default function App() {
           <Agenda />
           {/*<Gallery onZoom={(i) => setLightbox({ open: true, index: i })} />*/}
           <PracticalInfo />
-          <Footer />
+          <Closing />
           <Lightbox
             open={lightbox.open}
             index={lightbox.index}

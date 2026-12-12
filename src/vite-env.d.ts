@@ -18,4 +18,5 @@ interface ImportMetaEnv {
   readonly VITE_RSVP_DATE?: string
   readonly VITE_CONTACT_1?: string
   readonly VITE_CONTACT_2?: string
+  readonly VITE_IMG_CLOSING?: string
 }

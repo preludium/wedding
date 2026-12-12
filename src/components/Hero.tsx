@@ -13,40 +13,37 @@ const UNITS = [
 ] as const
 
 export default function Hero() {
-  const petalsRef = useRef<HTMLDivElement>(null)
+  const leavesRef = useRef<HTMLDivElement>(null)
   const time = useCountdown(SITE.weddingDate)
   const { full } = formatDates(SITE.weddingDate, SITE.locale)
 
-  // Falling petals - same generative approach as the original.
   useEffect(() => {
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    if (reduce) return
-    const wrap = petalsRef.current
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+
+    const wrap = leavesRef.current
     if (!wrap) return
-    wrap.innerHTML = ''
+
+    wrap.replaceChildren()
     const colors = ['#A8C4D8', '#C9D7E4', '#9CAF88', '#E7D9C2', '#7FA6C4']
+
     for (let i = 0; i < 18; i++) {
-      const p = document.createElement('span')
+      const leaf = document.createElement('span')
       const size = 7 + Math.random() * 12
-      p.style.cssText =
+      leaf.style.cssText =
         'position:absolute;top:-14vh;left:' +
         (Math.random() * 100).toFixed(1) +
-        '%;' +
-        'width:' +
+        '%;width:' +
         size.toFixed(1) +
         'px;height:' +
         (size * 1.18).toFixed(1) +
-        'px;' +
-        'background:' +
+        'px;background:' +
         colors[i % colors.length] +
-        ';opacity:0;' +
-        'border-radius:0 100% 0 100% / 0 100% 0 100%;filter:blur(.2px);' +
-        'animation:fall ' +
+        ';opacity:0;border-radius:0 100% 0 100% / 0 100% 0 100%;filter:blur(.2px);animation:fall ' +
         (9 + Math.random() * 9).toFixed(1) +
         's linear ' +
         (Math.random() * 11).toFixed(1) +
         's infinite;will-change:transform,opacity'
-      wrap.appendChild(p)
+      wrap.appendChild(leaf)
     }
   }, [])
 
@@ -67,13 +64,10 @@ export default function Hero() {
         }}
       />
 
-      {/* Decorative garlands + flowers */}
       <HeroDecorations />
 
-      {/* Falling petals layer */}
       <div
-        id="petals"
-        ref={petalsRef}
+        ref={leavesRef}
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none overflow-hidden z-[2]"
       />
@@ -154,7 +148,7 @@ export default function Hero() {
             {UNITS.map((u, i) => (
               <div key={u.key} className="contents">
                 <div className="flex flex-col items-center min-w-[clamp(48px,12vw,64px)]">
-                  <span className="font-serif font-medium text-[clamp(38px,8vw,62px)] leading-[.95] text-ink">
+                  <span className="font-serif font-medium lining-nums tabular-nums text-[clamp(38px,8vw,62px)] leading-[.95] text-ink">
                     {time[u.key]}
                   </span>
                   <span className="font-sans uppercase tracking-[.16em] text-[clamp(9px,1.3vw,11px)] font-medium text-mutedcool mt-[.7em]">

@@ -40,19 +40,6 @@ export default function Venues() {
       id="miejsca"
       className="relative py-[clamp(76px,11vw,150px)] px-[clamp(22px,6vw,80px)] overflow-hidden"
     >
-      <svg
-        aria-hidden="true"
-        className="absolute top-15 -left-2.5 w-[clamp(70px,10vw,120px)] h-auto text-skyblue pointer-events-none"
-        style={{
-          opacity: 0.3,
-          aspectRatio: '68 / 148',
-          transform: 'rotate(20deg)',
-          animation: 'drift 13s ease-in-out infinite',
-        }}
-      >
-        <use href="#sprig" />
-      </svg>
-
       <div className="max-w-[1080px] mx-auto">
         <Reveal className="text-center mb-[clamp(40px,7vw,72px)]">
           <p className="font-sans uppercase tracking-[.34em] text-[clamp(11px,1.4vw,13px)] font-medium text-gold m-0 mb-[.7em]">
