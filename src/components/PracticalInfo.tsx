@@ -35,10 +35,7 @@ export default function PracticalInfo() {
                 </h3>
               </div>
               {c.image ? (
-                <>
-                  <img src={c.image} alt="" className="block w-full max-w-[252px] h-auto mx-auto" />
-                  <p className="m-0 text-body font-light text-[15px]">{c.desc}</p>
-                </>
+                <img src={c.image} alt="" className="block w-full max-w-[252px] h-auto mx-auto" />
               ) : c.html ? (
                 <p
                   className="m-0 text-body font-light text-[15px]"
